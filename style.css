@@ -32,40 +32,66 @@
     nav ul li a:hover { color: #4fc3f7; }
 
     /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column; 
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .hero h1 { font-size: 3rem; }
-    .hero p { margin-top: 15px; max-width: 600px; color: #bbb; }
-    .btn {
-      margin-top: 25px;
-      padding: 12px 30px;
-      border: none;
-      border-radius: 30px;
-      background: #4fc3f7;
-      color: #000;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    .btn:hover { background: #0288d1; color: #fff; }
+   .hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+  overflow: hidden;
+}
 
-    /* Section Base */
-    section {
-      padding: 100px 60px;
-      text-align: center;
-    }
-    section h2 {
-      font-size: 2.2rem;
-      margin-bottom: 30px;
-      color: #4fc3f7;
-    }
+/* Glowing spotlight effect */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(79,195,247,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: top 0.2s ease, left 0.2s ease;
+  animation: glowColors 8s infinite alternate ease-in-out;
+}
+
+/* Animated gradient colors */
+@keyframes glowColors {
+  0%   { background: radial-gradient(circle, rgba(79,195,247,0.35) 0%, transparent 70%); } /* Blue */
+  33%  { background: radial-gradient(circle, rgba(0,255,200,0.35) 0%, transparent 70%); } /* Cyan */
+  66%  { background: radial-gradient(circle, rgba(100, 154, 255, 0.35) 0%, transparent 70%); } 
+  100% { background: radial-gradient(circle, rgba(79,195,247,0.35) 0%, transparent 70%); } /* Back to Blue */
+}
+
+/* Text glow */
+.hero h1, 
+.hero p  {
+  position: relative;
+  z-index: 1;
+  color: #4fc3f7;
+  
+}
+
+.hero h1 { font-size: 3rem; }
+.hero p { margin-top: 15px; max-width: 600px; color: #bbb; }
+.btn {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #4fc3f7;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover { background: #0288d1; color: #fff; }
+
 
     /* Services */
     .services {
@@ -597,3 +623,11 @@ nav ul {
 .hamburger.active span:nth-child(3) {
   transform: rotate(-45deg) translateY(-8px);
 }
+
+
+
+
+
+
+
+

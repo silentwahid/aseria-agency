@@ -6,11 +6,6 @@
   <title>ASERIA - Web • Design • Marketing</title>
   <link rel="shortcut icon" href="LOGOO.png" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
-  <style>
-
-
-   
-  </style>
 </head>
 <body>
 
@@ -43,7 +38,9 @@
     <h1 class="reveal">We Build. We Design. We Grow.</h1>
     <p class="reveal">ASERIA is your digital partner for Web, Design, and Marketing solutions crafted to grow your brand.</p>
     <button class="btn reveal">Get Started</button>
+    
   </section>
+
 
     <div class="sphere-container">
       <canvas id="sphereCanvas"></canvas>
@@ -488,6 +485,31 @@
   });
 </script>
 
+
+
+<script>
+const hero = document.querySelector(".hero");
+let mouseMoved = false;
+let lastMoveTime = Date.now();
+
+// Update spotlight with mouse
+
+// Auto-move spotlight when idle
+function animateSpotlight() {
+  const now = Date.now();
+  if (!mouseMoved || now - lastMoveTime > 2000) { 
+    // breathing movement (looping sinus wave)
+    const t = now * 0.001; 
+    const x = 50 + Math.sin(t) * 20; // between 30% and 70%
+    const y = 50 + Math.cos(t * 0.7) * 15; // between 35% and 65%
+    hero.style.setProperty("--x", `${x}%`);
+    hero.style.setProperty("--y", `${y}%`);
+  }
+  requestAnimationFrame(animateSpotlight);
+}
+
+animateSpotlight();
+</script>
 
 
 </body>
